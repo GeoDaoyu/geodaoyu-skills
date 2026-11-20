@@ -1,5 +1,7 @@
 # geodaoyu-skills
 
+[![skills.sh](https://skills.sh/b/GeoDaoyu/geodaoyu-skills)](https://skills.sh/GeoDaoyu/geodaoyu-skills)
+
 Personal collection of agent skills — plain `SKILL.md` bundles, not tied to any single agent.
 
 Each skill is just a directory under [`skills/`](skills) with a `SKILL.md` (YAML frontmatter: `name` + `description`, then the instructions). Any agent that understands the Agent Skills convention can load them, including **Claude Code** and **DeepSeek (DSH)**.
