@@ -2,7 +2,7 @@
 
 Personal collection of agent skills — plain `SKILL.md` bundles, not tied to any single agent.
 
-Each skill is just a directory with a `SKILL.md` (YAML frontmatter: `name` + `description`, then the instructions). Any agent that understands the Agent Skills convention can load them, including **Claude Code** and **DeepSeek (DSH)**.
+Each skill is just a directory under [`skills/`](skills) with a `SKILL.md` (YAML frontmatter: `name` + `description`, then the instructions). Any agent that understands the Agent Skills convention can load them, including **Claude Code** and **DeepSeek (DSH)**.
 
 ## Skills
 
@@ -44,14 +44,24 @@ Trigger: 帮我写篇文档 / 写个设计文档、用我的文风写、把今�
 
 ## Installation
 
-Copy the skill directory into your agent's skills folder. For example, with Claude Code or DeepSeek (DSH):
+Install with the `skills` CLI:
+
+```bash
+# List everything in this repo
+npx skills add GeoDaoyu/geodaoyu-skills --list
+
+# Install one skill globally
+npx skills add GeoDaoyu/geodaoyu-skills --skill ramda -g -a claude-code
+```
+
+Or copy a skill directory into your agent's skills folder:
 
 ```bash
 # Claude Code
-cp -r ramda ~/.claude/skills/
+cp -r skills/ramda ~/.claude/skills/
 
 # DeepSeek (DSH)
-cp -r ramda ~/.dsh/skills/
+cp -r skills/ramda ~/.dsh/skills/
 ```
 
 Or just point your agent at this repo — skills can also be discovered from a project or custom skill root, so you can drop a skill directory (or symlink it) wherever your setup scans. No code, no build step, no dependencies.
