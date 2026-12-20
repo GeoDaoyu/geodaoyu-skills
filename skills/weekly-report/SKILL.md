@@ -14,6 +14,13 @@ description: >
 
 - `~/Documents/GitLab`
 
+**本人 git 作者身份（已预置，无需再确认）：**
+
+- `zhanggy`
+
+周报只按这里的身份过滤提交。不要再逐仓库读取 `git config user.name`，也不要询问用户
+哪些身份属于本人；要改身份只改这里。
+
 硬性规则（用户明确要求，不得违反）：
 
 - 只扫 GitLab 工作仓库目录。**禁止**顺手扫描本目录以外的任何路径（个人代码仓库、笔记库、
@@ -76,18 +83,17 @@ description: >
 
 注意：周报中的项目名称直接使用仓库名；monorepo 仓库使用子应用（app）名。
 
-### 步骤 3：确认提交作者身份
+### 步骤 3：使用预置的提交作者身份
 
-1. 对每个仓库执行 `git -C <repo> config user.name`（本地配置优先，自动回退全局配置）
-2. 收集所有身份，输出"仓库 → 身份"清单，与用户确认哪些身份属于本人
-3. 记录本人身份列表，后续 `--author` 过滤使用
+直接使用「配置」里的预置身份，不再逐仓库读取 `git config user.name`，也不询问用户
+哪些身份属于本人。后续 `--author` 过滤只用预置身份。
 
 ### 步骤 4：获取 git 提交记录
 
-对每个仓库，用确认过的身份过滤本周提交：
+对每个仓库，用预置身份过滤本周提交：
 
 ```bash
-git -C <repo-path> log --author="<git-user-name>" --since="<monday> 00:00:00" --until="<sunday+1day> 00:00:00" --format="%s" --no-merges
+git -C <repo-path> log --author="<预置身份>" --since="<monday> 00:00:00" --until="<sunday+1day> 00:00:00" --format="%s" --no-merges
 ```
 
 **容错处理：**
