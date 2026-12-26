@@ -1,0 +1,31 @@
+---
+name: dsh-plugin-design
+description: Build, change, or review the UI of a DeepSeek Harness (DSH) Web plugin so it behaves like native DSH controls such as Full access and Select model. Use for any DSH composer chip, menu, confirmation, dock report, or plugin UI review. Covers source-verified geometry, tokens, and keyboard and pointer contracts; it is not a visual theme.
+---
+
+# DSH plugin design
+
+DSH plugin UI is part of the DSH UI. Native is a behavior contract before it is pixels: a seat the host already allocated, a 28px composer chip, the host menu surface, the same keyboard model, state next to the action, and localized copy.
+
+Read what the task needs:
+
+- Scope, "what native means", and the document map: `references/overview.md`
+- Principles: `references/principles.md`
+- Geometry, surface tokens, typography and focus: `references/tokens.md`
+- Chip, menu, confirmation, dock report, pending and error: `references/patterns.md`
+- Full access and Select model, the two native references: `references/native-case-studies.md`
+- The rules every plugin UI must pass: `references/rules.md`
+- Why the source can split while DSH loads one `client.js`: `references/source-layout.md`
+- Before you call it done: `references/review-checklist.md`
+
+## Minimum contract
+
+- Register in the host slot. Overlays portal to `document.body`; nothing else appends to it.
+- Composer chips are 28px high, 13px / 20px, weight 500, 16px icon, 4px gap, `--dsw-radius-sm`, no permanent fill. Collapse the label at the host's 460px container query and keep the full `aria-label`.
+- Panels use `--dsw-elevation-prominent`, `--dsw-menu-surface-fill` and `--dsw-menu-backdrop-filter`; fixed, `z-index: 1100`, 12px viewport inset. Measure, do not guess the side.
+- Close on outside `pointerdown`, Escape, or selection. Escape returns focus to the trigger. Never close on blur or focusout.
+- Menus use `role="menu"` / `menuitem`; arrow keys move, Enter or Space activates. Native Menu makes Tab activate the focused row and Shift+Tab close; Tab from the trigger enters the list. Menu rows use the hover fill as focus indication.
+- One action submits once: a pending lock (plus a 600ms cooldown where a double click could send a prompt twice), `aria-busy`, and a disabled main action. Failure stays where the user can retry; success goes to a dock `role="status"` report.
+- An explicit menu item, time choice, or model choice is already the decision: apply it directly. Add a confirmation for permission changes, irreversible acts, or an immediately-sending trigger. Opening a confirmation sends nothing; only its primary action does.
+- Colors only from `--dsw-alias-*`; UI copy only from `ctx.locale` in `zh` and `en`; never import another Harness Client package.
+- Send through `session.prompt(..., 'queue')`; create scheduled work through the official schedule Remote. Never change the composer draft unless the action owns that change.

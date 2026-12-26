@@ -44,6 +44,12 @@ Trigger: 江南风格、江南文风、江南体、用江南的笔法写、模�
 
 Trigger: 帮我写篇文档 / 写个设计文档、用我的文风写、把今天这个坑记一下、写个教程、整理成文章、说明一下这个设计、这个可以写一篇，或丢来一个技术话题 / 一段报错 / 一个刚做完的需求 / 一个模块设计。只管技术写作，不写周报、邮件、产品文案和纯文学。
 
+### dsh-plugin-design
+
+DSH（DeepSeek Harness）Web 插件界面设计规范。不是视觉主题：以 DSH 原生控件「完全权限」「选择模型」为样本，规定 slot 入口、28px composer chip、菜单材质、键盘与焦点、确认和反馈的交互契约。数值取自 DSH 0.3.0-rc.5 源码，覆盖原则、token、交互式样、硬规则与核对清单，并附源码组织约定（源码拆在 `src/client`，交付仍是单个 `client.js`）。
+
+Trigger: 写、改或审查 DSH 插件界面（composer 入口、菜单、确认面板、结果条），或要「像原生 DSH 一样」时；也可以直接点名 `dsh-plugin-design`。
+
 ## Installation
 
 Install with the `skills` CLI:
