@@ -31,15 +31,15 @@
 | 圆角 | `var(--dsw-radius-lg)`，16px | `MenuSurface` / 插件面板 |
 | 投影 | `box-shadow: var(--dsw-elevation-prominent)` | 原生菜单 |
 | 描边 | 用 `--dsw-elevation-stroke-color`，由 elevation 的投影自带 0.5px 描边；原生菜单重绑为 `var(--dsw-alias-border-l1)`，插件这一组 composer 面板统一重绑为 `var(--dsw-alias-border-l4)` | 原生 `Menu` 的重绑，以及三个插件的面板 |
-| 菜单内边距 | 4px（单行菜单）；6px（带提示行的插件菜单） | `Menu.module.css` 的 `.list`，以及 git 菜单 |
+| 菜单内边距 | 4px（单行菜单）；6px（带提示行的插件菜单） | `Menu.module.css` 的 `.list`，以及 DingTalk / git 菜单 |
 | 单行菜单项 | 最小 34px，padding 6px 8px，圆角 `var(--dsw-radius-md)`，gap 6px | `Menu.module.css` 的 `.item` |
-| 带提示的菜单项 | 主标签 13/20，下方提示 11/16；padding 7px 8px，gap 1px | 三个插件的动作菜单 |
+| 带提示的菜单项 | 主标签 13/20，下方提示 11/16；padding 7px 8px，gap 1px | DingTalk / git 的动作菜单 |
 | 菜单行文字 / 提示 | 13px / 20px；提示 11px / 16px，`--dsw-alias-label-tertiary` | 同上 |
 | 禁用行 | `opacity: 0.4`，`cursor: not-allowed` | 同上 |
 | 菜单行 hover / 键盘焦点 | `var(--dsw-alias-interactive-bg-hover)`，不叠浏览器默认 outline | 同上 |
 | 菜单分组标题 | 11px / 15px，`--dsw-alias-label-tertiary` | 同上 |
 | 菜单分隔线 | `0.5px solid var(--dsw-alias-border-l2)` | 同上 |
-| 确认面板宽度 | 280px，`max-width: calc(100vw - 24px)` | 现有 DingTalk 确认面板 |
+| 确认面板宽度 | 280px，`max-width: calc(100vw - 24px)` | 确认面板式样 |
 | 确认面板内边距 | 12px | 同上 |
 | 确认面板标题 / 正文 | 标题 13px / 20px / 600；正文 12px / 18px / `--dsw-alias-label-secondary` | 同上 |
 | 确认面板按钮 | 28px 高，padding 0 12px，圆角 `var(--dsw-radius-sm)`，12px 字 | 同上 |
@@ -62,7 +62,7 @@
 
 macOS 原生菜单另外用 CSS anchor 定位整个 backing。插件用 body portal + 固定定位时，按上面的触摸设备做法处理就够。不要把 `backdrop-filter` 放到会创建新的 fixed containing block 的祖先上，也不要给容器加 `opacity`。
 
-有一个已确认的例外。DingTalk 的确认面板和 schedule 的时间面板在 iOS 上用 `backdrop-filter` 时会吞掉投影里的 0.5px 描边，所以它们把 `--dsw-elevation-stroke-color` 设为 `transparent`，再画一条 `border: 0.5px solid var(--dsw-alias-border-l4)`，只保留 elevation 的阴影层。别的浮层没有遇到这个问题时，用 `--dsw-elevation-stroke-color`，不要再加一条 `border`。
+有一个已确认的例外。schedule 的时间面板在 iOS 上用 `backdrop-filter` 时会吞掉投影里的 0.5px 描边，所以它把 `--dsw-elevation-stroke-color` 设为 `transparent`，再画一条 `border: 0.5px solid var(--dsw-alias-border-l4)`，只保留 elevation 的阴影层。别的浮层没有遇到这个问题时，用 `--dsw-elevation-stroke-color`，不要再加一条 `border`。
 
 ## 字体
 

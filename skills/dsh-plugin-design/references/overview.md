@@ -19,9 +19,10 @@
 
 | 文档 | 内容 |
 | --- | --- |
-| [原则](principles.md) | 八条原则 |
+| [原则](principles.md) | 九条原则 |
 | [尺寸与 token](tokens.md) | 工具行 chip、浮层、菜单、字号、颜色与焦点 |
 | [交互式样](patterns.md) | 菜单、确认、结果条、进行中与失败 |
+| [工具行动作](composer-actions.md) | 入口常亮、提交后回会话、成功反馈、提示词 locale |
 | [原生参照](native-case-studies.md) | 完全权限与选择模型 |
 | [硬规则](rules.md) | 必须遵守的规则与反例 |
 | [核对清单](review-checklist.md) | 提交前逐条核对 |
@@ -34,6 +35,8 @@
 - dsh-dingtalk-context
 - dsh-git-commit-push
 - dsh-schedule-send
+
+三者共用[工具行动作](composer-actions.md)的入口、提交和反馈约定。
 
 ## 改版
 
