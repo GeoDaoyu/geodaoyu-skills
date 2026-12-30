@@ -46,7 +46,7 @@ Trigger: 帮我写篇文档 / 写个设计文档、用我的文风写、把今�
 
 ### dsh-plugin-design
 
-DSH（DeepSeek Harness）Web 插件界面设计规范。不是视觉主题：以 DSH 原生控件「完全权限」「选择模型」为样本，规定 slot 入口、28px composer chip、菜单材质、键盘与焦点、确认和反馈的交互契约。也规定 composer 工具行动作共用的入口常亮、提交后回会话、成功反馈和提示词 locale。数值取自 DSH 0.3.0-rc.5 源码，覆盖原则、token、交互式样、硬规则与核对清单，并附源码组织约定（源码拆在 `src/client`，交付仍是单个 `client.js`）。
+DSH（DeepSeek Harness）Web 插件界面设计规范。不是视觉主题：以 DSH 原生控件「完全权限」「选择模型」为样本，规定 slot 入口、28px composer chip、菜单材质、键盘与焦点、确认和反馈的交互契约。也规定 composer 工具行动作共用的入口常亮、提交后回会话、成功反馈和提示词 locale，以及带主卡片和收尾轨道的分区动作菜单。数值取自 DSH 0.4.0-rc.1 源码，覆盖原则、token、交互式样、硬规则与核对清单，并附源码组织约定（源码拆在 `src/client`，交付仍是单个 `client.js`）。
 
 Trigger: 写、改或审查 DSH 插件界面（composer 入口、菜单、确认面板、结果条），或要「像原生 DSH 一样」时；也可以直接点名 `dsh-plugin-design`。
 

@@ -1,6 +1,6 @@
 # 尺寸与 token
 
-数值取自 DSH 0.3.0-rc.5 的源码。插件里的每一个尺寸、颜色、圆角都应该是某个 token 的引用，或者这里写明的原生数值。原生控件改版时以新源码为准。
+数值取自 DSH 0.4.0-rc.1 的源码。插件里的每一个尺寸、颜色、圆角都应该是某个 token 的引用，或者这里写明的原生/共享模式数值。原生控件改版时以新源码为准。
 
 ## 工具行 chip
 
@@ -46,7 +46,28 @@
 | 主按钮 | 底色 `var(--dsw-alias-button-primary-fill)`，文字 `var(--dsw-alias-label-primary-foreground)`，hover `var(--dsw-alias-button-primary-hover)` | 同上 |
 | 面板最大高度 | 不超过 `100dvh - 96px`，超出时让内容滚动 | `ModelSelect` 的 `.menu` |
 
-菜单和模型选择的宽度由内容决定。原生菜单的宽度范围是 144–360px，模型菜单是 240–420px；插件确认面板固定 280px。不要为了「统一」把所有面板定成同一个宽度。
+默认菜单和模型选择的宽度由内容决定。原生菜单的宽度范围是 144–360px，模型菜单是 240–420px；分区动作菜单固定 420px（见下），插件确认面板固定 280px。不要为了「统一」把所有面板定成同一个宽度。
+
+## 分区动作菜单
+
+当动作菜单有一个明确的主路径和若干收尾动作时，使用这套共享 composer 构图。它仍是宿主 menu surface 上的菜单，不是新的浮层体系。交互契约见[交互式样](patterns.md#分区动作菜单)。
+
+| 项 | 值 | 出处 |
+| --- | --- | --- |
+| 面板宽度 | 420px；`max-width: calc(100vw - 24px)`；视口 ≤460px 时上下堆叠 | 共享 composer 模式（dsh-dingtalk-context 1.1.0） |
+| 面板内边距 / 两区间距 | 6px / 6px | 同上 |
+| 主卡片 | 左侧 `flex: 1`；min-height 136px；padding 13px 10px 11px 12px；gap 8px；圆角 `var(--dsw-radius-md)`；背景 `--dsw-alias-state-business-primary`；文字 `--dsw-alias-label-primary-foreground` | 同上 |
+| 主卡片标签 / hint | 13px / 20px / 600；hint 11px / 16px，前景色 84% 混合 | 同上 |
+| 主卡片 meta 徽标 | 11px / 16px；padding 5px 8px；圆角 `var(--dsw-radius-xl)`；前景色 15% 浅底 | 同上 |
+| 主卡片图标 / 箭头 | 16px / 22px 容器（12px 箭头）；箭头容器圆角 `var(--dsw-radius-xl)`、前景色 15% 浅底 | 同上 |
+| 主卡片 hover / focus | hover 叠 `--dsw-alias-interactive-bg-hover-accent`；键盘焦点用 `--dsw-focus-ring-width` 的 inset 环，颜色 `--dsw-alias-label-primary-foreground`，可同时叠 hover | 同上 |
+| 收尾轨道 | 右侧 150px 宽；padding-left 6px；左边线 0.5px `--dsw-alias-border-l2`；无标题 | 同上 |
+| 收尾行 | min-height 40px（≤460px 时 36px）；padding 0 6px；gap 6px；圆角 `var(--dsw-radius-sm)`；标签 12px / 18px / 500；图标 14px | 同上 |
+| 收尾行颜色 / 状态 | 标签 `--dsw-alias-label-secondary`；hover/focus 底色 `--dsw-alias-interactive-bg-hover`、文字 `--dsw-alias-label-primary`；各行完全同级 | 同上 |
+| 窄屏（`@media (max-width: 460px)`） | 上下堆叠；主卡片 min-height 104px；轨道宽 100%、padding-top 6px、border-top 0.5px；收尾行 min-height 36px | 同上 |
+| 禁用项 | opacity 0.4，cursor not-allowed | 原生菜单，分区动作菜单沿用 |
+
+从动作菜单进入的不可撤销确认使用 280px 面板时，正文仍是 12px / 18px，但主按钮最小宽 136px（与原生 `RiskConfirmation` 一致）；打开后焦点在取消，勾选认可前主按钮禁用。权限变更或范围说不清的确认仍按原生 `RiskConfirmation` 的 440px 模态处理。
 
 ## 表面材质
 
@@ -107,3 +128,4 @@ macOS 原生菜单另外用 CSS anchor 定位整个 backing。插件用 body por
 - `@deepseek-ai/dsh-client-ui-theme/src/styles/base.css`
 - `@deepseek-ai/dsh-client-ui-theme/src/styles/focus.css`
 - `@deepseek-ai/dsh-client-ui-theme/src/styles/gradient-shadow-text.css`
+- 分区动作菜单（共享 composer 模式）：`dsh-dingtalk-context` 1.1.0 的 `src/client/styles/menu.css`
