@@ -173,7 +173,7 @@ git -C <repo-path> log --since="<周一> 00:00:00" --until="<周日+1天> 00:00:
 ```bash
 # 1) scope 分布：一眼看出这个仓库的 scope 是不是"满天飞"
 git -C <repo> log --since="<周一> 00:00:00" --until="<周日+1> 00:00:00" --no-merges \
-  --format="%s" | sed -n 's/^[a-z]*\(([^)]*)\).*/\1/p' | sort | uniq -c | sort -rn
+  --format="%s" | sed -E -n 's/^[a-z]*\(([^)]*)\).*/\1/p' | sort | uniq -c | sort -rn
 
 # 2) 提交 → 改动文件：按 @@ 分段看 apps/<x>/ 、packages/<x>/ 前缀
 git -C <repo> log --since="<周一> 00:00:00" --until="<周日+1> 00:00:00" --no-merges \
